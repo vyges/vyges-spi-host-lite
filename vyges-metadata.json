@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-28T01:51:56Z",
-  "updated": "2026-06-09T21:37:16Z",
+  "updated": "2026-12-26T08:02:52Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/vyges-spi-host-lite",
@@ -281,5 +281,15 @@
   "branding": {
     "display_name": "SPI Host"
   },
-  "top_module": "spi_host_lite"
+  "top_module": "spi_host_lite",
+  "clock_domains": [
+    {
+      "name": "clk_i",
+      "clock": "clk_i",
+      "reset": "rst_ni",
+      "reset_polarity": "active_low",
+      "reset_style": "asynchronous",
+      "primary": true
+    }
+  ]
 }
