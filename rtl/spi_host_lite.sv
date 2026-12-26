@@ -514,7 +514,10 @@ module spi_host_lite
     end
   end
 
-  assign spi_busy = (state_q != ST_IDLE);
+  // Busy from the word written into the TX FIFO until the last bit of the last
+  // word, without a gap between words: software may poll it right after a write,
+  // and the idle interrupt comes once, after the last word.
+  assign spi_busy = (state_q != ST_IDLE) || (reg_enable && !tx_empty);
   assign spi_idle_edge = spi_busy_prev && !spi_busy;
 
   // SPI output signals
