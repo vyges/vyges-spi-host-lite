@@ -1,0 +1,54 @@
+# The registers of this block. The list in vyges-metadata.json is made from this file, and a test holds it against the RTL.
+[reg.CTRL]
+at = 0x00
+access = "RW"
+text = "Control"
+bits.ENABLE = [0, 1, "RW", 0]
+bits.CPOL = [1, 1, "RW", 0]
+bits.CPHA = [2, 1, "RW", 0]
+bits.XFER_LEN = [3, 2, "RW", 0, "0: 8 bits, 1: 16 bits, 2: 32 bits"]
+bits.LOOPBACK = [5, 1, "RW", 0, "receive MOSI instead of the MISO pin, for a self-test"]
+[reg.STATUS]
+at = 0x04
+access = "RO"
+live = true
+text = "Status"
+bits.BUSY = [0, 1, "RO", 0]
+bits.TX_FULL = [1, 1, "RO", 0]
+bits.TX_EMPTY = [2, 1, "RO", 1]
+bits.RX_FULL = [3, 1, "RO", 0]
+bits.RX_EMPTY = [4, 1, "RO", 1]
+[reg.DIV]
+at = 0x08
+access = "RW"
+text = "SCLK = clock / (2 * (DIV + 1))"
+bits.DIV = [0, 16, "RW", 7]
+[reg.TXDATA]
+at = 0x0c
+access = "WO"
+text = "Write pushes a word into the TX FIFO"
+[reg.RXDATA]
+at = 0x10
+access = "RO"
+live = true
+text = "Read takes a word from the RX FIFO"
+[reg.CSCTRL]
+at = 0x14
+access = "RW"
+text = "Chip select"
+bits.CS_ASSERT = [0, 1, "RW", 0, "1 drives the chip select low"]
+[reg.INTR_EN]
+at = 0x18
+access = "RW"
+text = "Interrupt enable"
+bits.TX_EMPTY = [0, 1, "RW", 0]
+bits.RX_FULL = [1, 1, "RW", 0]
+bits.IDLE = [2, 1, "RW", 0]
+[reg.INTR_ST]
+at = 0x1c
+access = "W1C"
+live = true
+text = "Interrupt status, write 1 to clear"
+bits.TX_EMPTY = [0, 1, "W1C", 0]
+bits.RX_FULL = [1, 1, "W1C", 0]
+bits.IDLE = [2, 1, "W1C", 0]
