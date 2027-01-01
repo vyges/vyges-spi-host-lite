@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-03-28T01:51:56Z",
-  "updated": "2026-12-26T08:02:52Z",
+  "updated": "2027-01-01T18:21:46Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges/vyges-spi-host-lite",
@@ -152,51 +152,209 @@
   "registers": [
     {
       "name": "CTRL",
-      "offset": "0x00",
+      "offset": "0x000",
       "access": "RW",
-      "description": "enable[0], cpol[1], cpha[2], xfer_len[7:3]"
+      "description": "Control",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "ENABLE",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0"
+        },
+        {
+          "name": "CPOL",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0"
+        },
+        {
+          "name": "CPHA",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0"
+        },
+        {
+          "name": "XFER_LEN",
+          "lsb": 3,
+          "width": 2,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "0: 8 bits, 1: 16 bits, 2: 32 bits"
+        },
+        {
+          "name": "LOOPBACK",
+          "lsb": 5,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "receive MOSI instead of the MISO pin, for a self-test"
+        }
+      ]
     },
     {
       "name": "STATUS",
-      "offset": "0x04",
+      "offset": "0x004",
       "access": "RO",
-      "description": "busy[0], tx_full[1], tx_empty[2], rx_full[3], rx_empty[4]"
+      "description": "Status",
+      "width": 32,
+      "reset": "0x14",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "BUSY",
+          "lsb": 0,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0"
+        },
+        {
+          "name": "TX_FULL",
+          "lsb": 1,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0"
+        },
+        {
+          "name": "TX_EMPTY",
+          "lsb": 2,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1"
+        },
+        {
+          "name": "RX_FULL",
+          "lsb": 3,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x0"
+        },
+        {
+          "name": "RX_EMPTY",
+          "lsb": 4,
+          "width": 1,
+          "access": "RO",
+          "reset": "0x1"
+        }
+      ]
     },
     {
       "name": "DIV",
-      "offset": "0x08",
+      "offset": "0x008",
       "access": "RW",
-      "description": "SCLK divider [15:0]  (SCLK = clk / (2*(div+1)))"
+      "description": "SCLK = clock / (2 * (DIV + 1))",
+      "width": 32,
+      "reset": "0x7",
+      "fields": [
+        {
+          "name": "DIV",
+          "lsb": 0,
+          "width": 16,
+          "access": "RW",
+          "reset": "0x7"
+        }
+      ]
     },
     {
       "name": "TXDATA",
-      "offset": "0x0C",
+      "offset": "0x00C",
       "access": "WO",
-      "description": "TX FIFO push"
+      "description": "Write pushes a word into the TX FIFO",
+      "width": 32
     },
     {
       "name": "RXDATA",
-      "offset": "0x10",
+      "offset": "0x010",
       "access": "RO",
-      "description": "RX FIFO pop"
+      "description": "Read takes a word from the RX FIFO",
+      "width": 32,
+      "hwext": true
     },
     {
       "name": "CSCTRL",
-      "offset": "0x14",
+      "offset": "0x014",
       "access": "RW",
-      "description": "cs_assert[0]  (1=assert, 0=deassert)"
+      "description": "Chip select",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "CS_ASSERT",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0",
+          "description": "1 drives the chip select low"
+        }
+      ]
     },
     {
       "name": "INTR_EN",
-      "offset": "0x18",
+      "offset": "0x018",
       "access": "RW",
-      "description": "Interrupt enable [2:0]"
+      "description": "Interrupt enable",
+      "width": 32,
+      "reset": "0x0",
+      "fields": [
+        {
+          "name": "TX_EMPTY",
+          "lsb": 0,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0"
+        },
+        {
+          "name": "RX_FULL",
+          "lsb": 1,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0"
+        },
+        {
+          "name": "IDLE",
+          "lsb": 2,
+          "width": 1,
+          "access": "RW",
+          "reset": "0x0"
+        }
+      ]
     },
     {
       "name": "INTR_ST",
-      "offset": "0x1C",
-      "access": "RW",
-      "description": "Interrupt status [2:0]  (W1C)"
+      "offset": "0x01C",
+      "access": "W1C",
+      "description": "Interrupt status, write 1 to clear",
+      "width": 32,
+      "reset": "0x0",
+      "hwext": true,
+      "fields": [
+        {
+          "name": "TX_EMPTY",
+          "lsb": 0,
+          "width": 1,
+          "access": "W1C",
+          "reset": "0x0"
+        },
+        {
+          "name": "RX_FULL",
+          "lsb": 1,
+          "width": 1,
+          "access": "W1C",
+          "reset": "0x0"
+        },
+        {
+          "name": "IDLE",
+          "lsb": 2,
+          "width": 1,
+          "access": "W1C",
+          "reset": "0x0"
+        }
+      ]
     }
   ],
   "performance": {},
